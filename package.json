@@ -1,0 +1,58 @@
+{
+  "name": "mojisu",
+  "version": "0.1.0",
+  "description": "Count Japanese text the way forms and manuscripts do: graphemes, full-width and half-width, Shift_JIS bytes, and genkō yōshi pages.",
+  "keywords": [
+    "japanese",
+    "character-count",
+    "mojisu",
+    "shift_jis",
+    "cp932",
+    "genko-yoshi",
+    "grapheme",
+    "full-width",
+    "half-width",
+    "文字数カウント",
+    "原稿用紙"
+  ],
+  "homepage": "https://mojisu.net",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mojisu-net/mojisu.git"
+  },
+  "bugs": "https://github.com/mojisu-net/mojisu/issues",
+  "license": "MIT",
+  "author": "mojisu",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@vitest/coverage-v8": "^5.1.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
