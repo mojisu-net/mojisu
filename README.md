@@ -18,6 +18,8 @@ countText("こんにちは　世界！\nHello 👨‍👩‍👧");
 
 Live demo: [mojisu.net](https://mojisu.net), a character counter built on this package.
 
+Why these rules: [Counting Japanese text the way forms do](docs/counting-japanese-text.md) explains where `length` and `Intl.Segmenter` disagree with Japanese forms.
+
 ## Install
 
 ```bash
